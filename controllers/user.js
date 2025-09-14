@@ -18,10 +18,11 @@ async function userLogin(req,res) {
     if(!user) return res.render('login',{
         error: "Invalid Usernameor passsword"
     })
-    const sessionId = uuidv4();
-    setUser(sessionId,user);
-    res.cookie('uid',sessionId)
-    return res.redirect('/')
+
+    // const sessionId = uuidv4();
+    const token = setUser(user);
+    // res.cookie('uid',token)
+    return res.json({token})
     
 }
 
